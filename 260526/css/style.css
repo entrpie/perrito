@@ -1,0 +1,100 @@
+/* Limpieza básica */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #fafbfa; /* Fondo gris claro de la pantalla exterior */
+    padding: 40px;
+}
+
+/* COLUMNA 1: Amarillo de fondo (Mantiene tus propiedades) */
+.container {
+    background-color: #eec126; 
+    display: flex;
+    height: 400px; /* Altura fija para la imagen */
+    justify-content: center; /* Centrado para la imagen */
+    align-items: center;
+    padding: 20px;
+}
+
+/* Ajuste para que el perrito abarque el contenedor y se vea el fondo amarillo detrás */
+.container img {
+    width: 110%;
+    height: 110%;
+    max-width: 170px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 40%; /* Hace el recorte ovalado exacto */
+}
+
+/* El título H1 (Corregido para centrarlo de verdad en la franja azul) */
+.h1 {
+    color: #000000; 
+    font-size: 26px; 
+    font-family: Arial, Helvetica, sans-serif; 
+    margin: 0 auto 20px auto; 
+    text-align: center;
+    width: 100%;
+}
+
+/* EL CONTENEDOR VERDE: Ahora actúa como el fondo exterior de las columnas */
+.container-2 {
+    background-color: #00A37A; 
+    padding: 15px !important; /* Espaciado verde arriba y abajo */
+    width: 100%;
+}
+
+/* COLUMNA 2: Azul de fondo (Mantiene tus propiedades) */
+.container-3 {
+    background-color: #006DE9;
+    display: flex;
+    flex-direction: column; /* Organiza título arriba y lista abajo */
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 20px 25px;
+}
+
+/* COLUMNA 3: Gris de fondo */
+.container-gris {
+    background-color: #6C757D; /* Gris oscuro de la derecha */
+    display: flex;
+    align-items: flex-start;
+    padding: 60px 20px 20px 20px; /* Margen superior para bajar el texto */
+}
+
+/* Estilos de las viñetas y textos (Checks oscuros) */
+.lista-contenido {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista-contenido li {
+    display: flex;
+    align-items: flex-start;
+    color: #ffffff; /* Texto blanco para que resalte en el azul y gris */
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+/* Circulitos con check simulando los de la pantalla */
+.lista-contenido li::before {
+    content: "✔";
+    background-color: #212529;
+    color: #ffffff;
+    font-size: 9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
