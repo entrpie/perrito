@@ -1,28 +1,37 @@
-const tempInput = document.getElementById('tempInput');
-const fromUnit = document.getElementById('fromUnit');
-const toUnit = document.getElementById('toUnit');
-const resultValue = document.getElementById('resultValue');
+const tempInput = document.getElementById('temperature');
+const fromUnit = document.getElementById('from-unit');
+const toUnit = document.getElementById('to-unit');
+const resultValue = document.getElementById('result-value');
+const resultUnit = document.getElementById('result-unit');
 
-function calcular() {
-    let valor = parseFloat(tempInput.value);
-    if (isNaN(valor)) { resultValue.innerText = '--'; return; }
-    
-    let de = fromUnit.value;
-    let a = toUnit.value;
-    let tempEnC = valor;
+function convertTemperature() {
+    let temp = parseFloat(tempInput.value);
+    if (isNaN(temp)) {
+        resultValue.textContent = "--";
+        return;
+    }
 
-    // Convertir todo a Celsius primero
-    if (de === 'F') tempEnC = (valor - 32) * 5 / 9;
-    if (de === 'K') tempEnC = valor - 273.15;
+    let from = fromUnit.value;
+    let to = toUnit.value;
+    let tempInC;
 
-    // De Celsius al destino
-    let final = tempEnC;
-    if (a === 'F') final = (tempEnC * 9 / 5) + 32;
-    if (a === 'K') final = tempEnC + 273.15;
+    // 1. Convertir cualquier unidad de origen a Celsius
+    if (from === 'C') tempInC = temp;
+    else if (from === 'F') tempInC = (temp - 32) * 5 / 9;
+    else if (from === 'K') tempInC = temp - 273.15;
 
-    resultValue.innerText = final.toFixed(1) + ' °' + a;
+    // 2. Convertir de Celsius a la unidad de destino
+    let result = tempInC;
+    if (to === 'C') result = tempInC;
+    else if (to === 'F') result = (tempInC * 9 / 5) + 32;
+    else if (to === 'K') result = tempInC + 273.15;
+
+    // 3. Imprimir el resultado redondeado a un decimal
+    resultValue.textContent = result.toFixed(1);
+    resultUnit.textContent = to === 'K' ? 'K' : `°${to}`;
 }
 
-tempInput.addEventListener('input', calcular);
-fromUnit.addEventListener('change', calcular);
-toUnit.addEventListener('change', calcular);
+// Escuchar los eventos de entrada y cambio en los selectores
+tempInput.addEventListener('input', convertTemperature);
+fromUnit.addEventListener('change', convertTemperature);
+toUnit.addEventListener('change', convertTemperature);

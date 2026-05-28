@@ -4,11 +4,11 @@
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme-color": "#0078d4",
-  "description": "Una aplicació senzilla per convertir unitats de temperatura.",
+  "theme_color": "#0078d4",
+  "description": "Una aplicación sencilla para la conversión de unidades de temperatura en modo offline.",
   "icons": [
     {
-      "src": "icon512.png",
+      "src": "./img/icono.jpeg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
